@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>More Team - Meet Our Team</title>
+    <!-- Font Awesome for Contact Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --bg-color: #0b0c10;
+            --card-bg: #13151c;
+            --text-main: #ffffff;
+            --text-muted: #a0a4b8;
+            --accent-pink: #ff1e6b;
+            --accent-cyan: #45a29e;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 4rem;
+        }
+
+        /* Header Section */
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 2rem 4rem;
+            background-color: #08090d;
+            border-bottom: 1px solid #1f2233;
+        }
+
+        .header-title {
+            font-size: 3rem;
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 1px var(--accent-pink);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .header-title span {
+            color: var(--accent-pink);
+            -webkit-text-stroke: 0;
+        }
+
+        .header-line {
+            flex-grow: 1;
+            height: 2px;
+            background-color: var(--accent-pink);
+            margin: 0 2rem;
+        }
+
+        .header-logo {
+            width: 70px;
+            height: 70px;
+            border: 2px solid var(--accent-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-pink);
+            font-weight: bold;
+            text-align: center;
+            font-size: 0.8rem;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+
+        /* Team Grid (Top Section) */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .grid-item {
+            text-align: center;
+        }
+
+        /* Gradient Border for Circular Images */
+        .profile-img-wrapper {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 1rem auto;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent-pink), var(--accent-cyan));
+            padding: 4px; /* Thickness of the gradient border */
+        }
+
+        .profile-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #222;
+            border: 3px solid var(--bg-color); /* Creates separation from gradient */
+            filter: grayscale(100%);
+            transition: filter 0.3s ease;
+        }
+
+        .grid-item:hover .profile-img-wrapper img {
+            filter: grayscale(0%);
+        }
+
+        .read-more {
+            color: var(--accent-pink);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .read-more:hover {
+            color: var(--accent-cyan);
+            text-decoration: underline;
+        }
+
+        /* Detailed Profiles Section */
+        .profile-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .detail-card {
+            display: flex;
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            gap: 2.5rem;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            border-left: 4px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .detail-card:hover {
+            border-left: 4px solid var(--accent-pink);
+        }
+
+        /* Decorative Background Pattern */
+        .detail-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 120px;
+            height: 100%;
+            background: repeating-linear-gradient(
+                -45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 30, 107, 0.05) 10px,
+                rgba(255, 30, 107, 0.05) 20px
+            );
+            pointer-events: none;
+        }
+
+        .detail-info {
+            flex-grow: 1;
+            z-index: 1;
+        }
+
+        .detail-name {
+            color: var(--accent-pink);
+            font-size: 1.8rem;
+            margin-bottom: 0.2rem;
+            font-weight: 700;
+        }
+
+        .detail-title {
+            color: var(--accent-cyan);
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+            font-weight: 500;
+        }
+
+        .detail-bio {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .contact-list {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+
+        .contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .contact-list i {
+            color: var(--text-main);
+            font-size: 1.1rem;
+            border: 1px solid var(--text-muted);
+            border-radius: 50%;
+            padding: 6px;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                padding: 1.5rem;
+                flex-wrap: wrap;
+            }
+            .header-title {
+                font-size: 2rem;
+            }
+            .header-line {
+                display: none;
+            }
+            .header-logo {
+                margin-left: auto;
+            }
+            .detail-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem 1.5rem;
+            }
+            .contact-list {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-title">GROUP-<span>4</span></div>
+        <div class="header-line"></div>
+        <div class="header-logo">YOUR<br>LOGO</div>
+    </header>
+
+    <div class="container">
+        <h1 class="section-title">Meet Our Team</h1>
+
+        <!-- Team Grid Overview -->
+        <section class="team-grid">
+            <!-- Grid Item 1 -->
+            <div class="grid-item">
+                <div class="profile-img-wrapper">
+                    <img src="images/bryan.jpg" alt="Bryan Camayang">
+                </div>
+                <a href="#bryan-camayang" class="read-more">Read More</a>
+            </div>
+            <!-- Grid Item 2 -->
+            <div class="grid-item">
+                <div class="profile-img-wrapper">
+                    <img src="images/renzo.jpg" alt="Renzo Sheen Malillin">
+                </div>
+                <a href="#renzo-sheen" class="read-more">Read More</a>
+            </div>
+            <!-- Grid Item 3 -->
+            <div class="grid-item">
+                <div class="profile-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=300&h=300" alt="Jerson Santos Turcolas">
+                </div>
+                <a href="#jerson-santos" class="read-more">Read More</a>
+            </div>
+            <!-- Grid Item 4 -->
+            <div class="grid-item">
+                <div class="profile-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=300&h=300" alt="Kingfroiland Paor">
+                </div>
+                <a href="#kingfroiland-paor" class="read-more">Read More</a>
+            </div>
+            <!-- Grid Item 5 -->
+            <div class="grid-item">
+                <div class="profile-img-wrapper">
+                    <img src="images/mary.jpg" alt="Mary Estoque">
+                </div>
+                <a href="#mary-estoque" class="read-more">Read More</a>
+            </div>
+            <!-- Grid Item 6 -->
+            <div class="grid-item">
+                <div class="profile-img-wrapper">
+                    <img src="images/princess.jpg" alt="Princess Famor">
+                </div>
+                <a href="#princess-famor" class="read-more">Read More</a>
+            </div>
+            <!-- Grid Item 7 -->
+            <div class="grid-item">
+                <div class="profile-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=300&h=300" alt="Johndel">
+                </div>
+                <a href="#johndel" class="read-more">Read More</a>
+            </div>
+        </section>
+
+        <!-- Detailed Profiles -->
+        <section class="profile-list">
+            
+            <!-- Detail Card 1: Bryan -->
+            <div class="detail-card" id="bryan-camayang">
+                <div class="profile-img-wrapper" style="width: 140px; height: 140px; margin: 0;">
+                    <img src="images/bryan.jpg" alt="Bryan Camayang">
+                </div>
+                <div class="detail-info">
+                    <h2 class="detail-name">Bryan Camayang</h2>
+                    <p class="detail-bio">Age: 21 Years Old<br>
+                        <br>Birthdate: August 02, 2005
+                        <br>Location: Muntinlupa City
+                        <br>Motto: "Strive for excellence in everything you do."
+                    </p>
+                    <ul class="contact-list">
+                        <li><i class="fa-solid fa-phone"></i> +639530440570</li>
+                        <li><i class="fa-solid fa-globe"></i> https://www.facebook.com/bryan.bonula</li>
+                        <li><i class="fa-regular fa-envelope"></i> bryancamayang01@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Detail Card 2: Renzo -->
+            <div class="detail-card" id="renzo-sheen">
+                <div class="profile-img-wrapper" style="width: 140px; height: 140px; margin: 0;">
+                    <img src="images/renzo.jpg" alt="Renzo Sheen Malillin">
+                </div>
+                <div class="detail-info">
+                    <h2 class="detail-name">Renzo Sheen U. Malillin</h2>
+                    <p class="detail-bio">Age: 22 Years Old<br>
+                        <br>Birthdate: May 22, 2004
+                        <br>Location: Paranaque City
+                        <br>Motto: "Di man magwagi ang mahalaga nakibahagi"
+                    </p>
+                    <ul class="contact-list">
+                        <li><i class="fa-solid fa-phone"></i> +639070807240</li>
+                        <li><i class="fa-solid fa-globe"></i> https://www.facebook.com/re.nzo.56884</li>
+                        <li><i class="fa-regular fa-envelope"></i> malillinrenzosheen_bsit@plmun.edu.ph</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Detail Card 3: Jerson -->
+            <div class="detail-card" id="jerson-santos">
+                <div class="profile-img-wrapper" style="width: 140px; height: 140px; margin: 0;">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=300&h=300" alt="Jerson Santos Turcolas">
+                </div>
+                <div class="detail-info">
+                    <h2 class="detail-name">Jerson Santos Turcolas</h2>
+                    <p class="detail-bio">Age: 20 Years Old<br>
+                        <br>Birthdate: June 06, 2006
+                        <br>Address: San Pedro City
+                        <br>Motto: "Strive for excellence in everything you do."
+                    </p>
+                    <ul class="contact-list">
+                        <li><i class="fa-solid fa-phone"></i> 000 111 222 345</li>
+                        <li><i class="fa-solid fa-globe"></i> https://www.facebook.com/Jerson03Santos#
+                        <li><i class="fa-regular fa-envelope"></i> jerson@more-team.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Detail Card 4: Kingfroiland -->
+            <div class="detail-card" id="kingfroiland-paor">
+                <div class="profile-img-wrapper" style="width: 140px; height: 140px; margin: 0;">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=300&h=300" alt="Kingfroiland Paor">
+                </div>
+                <div class="detail-info">
+                    <h2 class="detail-name">Kingfroiland Paor </h2>
+                    <p class="detail-bio">Age: 20 Years Old<br>
+                        <br>Birthdate: November 24, 2005
+                        <br>Address: Muntinlupa City
+                        <br>Motto: "Strive for excellence in everything you do."
+                    </p>
+                    <ul class="contact-list">
+                        <li><i class="fa-solid fa-phone"></i> +639500447923</li>
+                        <li><i class="fa-solid fa-globe"></i> https://www.facebook.com/kingfroiland.paor.9#</li>
+                        <li><i class="fa-regular fa-envelope"></i> paorkingfroiland_bsit@plmun.edu.ph</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Detail Card 5: Mary -->
+            <div class="detail-card" id="mary-estoque">
+                <div class="profile-img-wrapper" style="width: 140px; height: 140px; margin: 0;">
+                    <img src="images/mary.jpg" alt="Mary Estoque">
+                </div>
+                <div class="detail-info">
+                    <h2 class="detail-name">Mary Estoque </h2>
+                    <p class="detail-bio">Age: 19 Years Old<br>
+                        <br>Birthdate: August 27, 2006
+                        <br>Address: Muntinlupa City
+                        <br>Motto: "everything happens for a reason."
+                    </p>
+                    <ul class="contact-list">
+                        <li><i class="fa-solid fa-phone"></i> 000 111 222 345</li>
+                        <li><i class="fa-solid fa-globe"></i> https://www.facebook.com/maryjoy.estoque.161#</li>
+                        <li><i class="fa-regular fa-envelope"></i> mary@more-team.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Detail Card 6: Princess -->
+            <div class="detail-card" id="princess-famor">
+                <div class="profile-img-wrapper" style="width: 140px; height: 140px; margin: 0;">
+                    <img src="images/princess.jpg" alt="Princess Famor">
+                </div>
+                <div class="detail-info">
+                    <h2 class="detail-name">Princess Ann Famor</h2>
+                    <p class="detail-bio">Age: 20 Years Old<br>
+                        <br>Birthdate: October 24, 2005
+                        <br>Location: Muntinlupa City
+                        <br>Motto: “Your future is built by what you do today”.
+                    </p>
+                    <ul class="contact-list">
+                        <li><i class="fa-solid fa-phone"></i> +639926319599</li>
+                        <li><i class="fa-solid fa-globe"></i> https://www.facebook.com/princessann.famor.1#</li>
+                        <li><i class="fa-regular fa-envelope"></i> famorprincessann_bsit@plmun.edu.ph</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Detail Card 7: Johndel -->
+            <div class="detail-card" id="johndel">
+                <div class="profile-img-wrapper" style="width: 140px; height: 140px; margin: 0;">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=300&h=300" alt="Johndel">
+                </div>
+                <div class="detail-info">
+                    <h2 class="detail-name">Johndel </h2>
+                    <p class="detail-bio">Age: 21 Years Old<br>
+                        <br>Birthdate: August 02, 2005
+                        <br>Address: 19 Hyacinth St., South Green Heights Village, Putatan
+                        <br>Motto: "Strive for excellence in everything you do."
+                    </p>
+                    <ul class="contact-list">
+                        <li><i class="fa-solid fa-phone"></i> 000 111 222 345</li>
+                        <li><i class="fa-solid fa-globe"></i> https://www.facebook.com/profile.php?id=61584894823871#</li>
+                        <li><i class="fa-regular fa-envelope"></i> johndel@more-team.com</li>
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+</body>
+</html>
